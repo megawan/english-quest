@@ -430,6 +430,7 @@ export const TRACKS = [
         title: 'Prepositions: on, in, at',
         guide: {
           summary: 'Pick the right small word for time and place.',
+          visual: 'prepositions',
           intro:
             'On, in and at tell us when or where something happens. Think about size: AT is a specific point, ON is a surface or a day, and IN is an enclosed space or a long period of time. For time, the order goes from big to small: in 2026, on May 5th, at 8 p.m.',
           points: [

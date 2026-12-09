@@ -369,6 +369,18 @@ h3 { font-size: 1rem; font-weight: 700; }
 .ex-text { flex: 1; font-weight: 600; font-style: italic; min-width: 12ch; }
 .ex-listen { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--accent); }
 .ex-listen:hover { background: var(--accent); color: #fff; }
+.prep-visual { margin-bottom: 22px; }
+.prep-scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.prep-scene { margin: 0; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 14px; padding: 8px 6px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+.prep-scene svg { width: 100%; height: auto; display: block; }
+.prep-scene figcaption { font-size: 0.85rem; color: var(--ink-2); }
+.prep-scene figcaption strong { color: var(--c); font-size: 1rem; letter-spacing: 0.04em; }
+.prep-funnel { display: grid; gap: 8px; justify-items: center; }
+.funnel-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 2px solid var(--c); box-sizing: border-box; }
+.funnel-row b { color: var(--c); letter-spacing: 0.05em; }
+.funnel-text { font-weight: 700; font-size: 1.1rem; }
+.funnel-note { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 420px) { .prep-scenes { gap: 6px; } .prep-scene figcaption span { display: block; } }
 .guide-actions { display: grid; gap: 4px; max-width: 420px; margin: 0 auto; }
 .modal.wide { max-width: 640px; max-height: 88vh; overflow-y: auto; text-align: left; padding: 22px; display: block; }
 .guide-modal { z-index: 40; }
