@@ -18,8 +18,10 @@ export function todayStr(d = new Date()) {
   return `${y}-${m}-${day}`;
 }
 
-export function yesterdayStr() {
+export function daysFromToday(n) {
   const d = new Date();
-  d.setDate(d.getDate() - 1);
+  d.setDate(d.getDate() + n);
   return todayStr(d);
 }
+
+export const yesterdayStr = () => daysFromToday(-1);
