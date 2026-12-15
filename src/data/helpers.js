@@ -3,10 +3,10 @@
 
 const opts = (answer, wrongs) => [{ text: answer, ok: true }, ...wrongs.map((w) => ({ text: w }))];
 
-// Fill-in-the-blank. `sentence` contains ___ .
+// Fill-in-the-blank. `sentence` contains ___ . No `stem.speak`: reading it aloud would reveal the answer.
 export const fill = (sentence, answer, wrongs, note) => {
   const full = sentence.replace('___', answer);
-  return { kind: 'choice', promptKey: 'qFill', stem: { text: sentence, speak: full }, options: opts(answer, wrongs), note, speakOnPick: full };
+  return { kind: 'choice', promptKey: 'qFill', stem: { text: sentence }, options: opts(answer, wrongs), note, speakOnPick: full };
 };
 
 // What does this idiom or phrase mean?

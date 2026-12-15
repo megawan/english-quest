@@ -70,9 +70,8 @@ export function useGame() {
   }, []);
 
   const reset = useCallback(() => {
-    const fresh = initial();
-    setState({ ...fresh, profile: { ...state.profile }, saved: state.saved });
-  }, [state.profile]);
+    setState((s) => ({ ...initial(), profile: s.profile, saved: s.saved }));
+  }, []);
 
   // Applies the result of a finished lesson and reports what was unlocked.
   const completeLesson = useCallback(

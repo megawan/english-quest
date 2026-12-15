@@ -56,7 +56,7 @@ function ChoiceQuestion({ q, selected, onSelect, locked, result, tr, t }) {
         {q.stem.text && (
           <div className={`stem-text ${q.stem.passage ? 'small-stem' : ''}`}>
             {tr(q.stem.text)}
-            {!q.stem.passage && <Speaker text={q.stem.speak} />}
+            {!q.stem.passage && <Speaker text={locked ? q.speakOnPick : q.stem.speak} />}
           </div>
         )}
       </div>
@@ -94,7 +94,7 @@ function OrderQuestion({ q, picked, setPicked, locked, tr }) {
       <div className="stem">
         <div className="stem-text">
           {tr(q.hint)}
-          <Speaker text={q.speak} />
+          {locked && <Speaker text={q.speak} />}
         </div>
       </div>
       <div className="answer-line">
