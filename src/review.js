@@ -1,4 +1,4 @@
-import { ALL_LESSONS } from './data/b2.js';
+import { ALL_LESSONS } from './data/levels.js';
 import { lessonQuestions } from './data/build.js';
 import { daysFromToday, todayStr } from './util.js';
 
@@ -6,6 +6,7 @@ import { daysFromToday, todayStr } from './util.js';
 const INTERVALS = [1, 3, 7, 14];
 export const REVIEW_SIZE = 15;
 
+// Reviews cover every level, whichever one is selected.
 const QUESTIONS = new Map(ALL_LESSONS.flatMap(lessonQuestions).map((q) => [q.key, q]));
 
 const schedule = (step) => ({ step, due: daysFromToday(INTERVALS[step]) });
