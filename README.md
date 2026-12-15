@@ -25,6 +25,7 @@ XP and ranks, daily goal ring, day streaks, hearts, 1-3 star ratings per lesson,
 ## Features
 
 - Everything is in English, with a plain-English guide before each lesson and a short explanation after every answer
+- Daily review: questions you miss come back after 1, 3, 7 and 14 days, until you get them right each time
 - Sentences can be read aloud with the browser's speech synthesis
 - Keyboard friendly: press 1-4 to answer, Enter to continue
 - Light and dark themes follow the system setting

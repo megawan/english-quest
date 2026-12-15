@@ -43,11 +43,12 @@ export default function App() {
 
   let view;
   if (screen === 'lesson' && lessonId) view = <Lesson key={`lesson-${lessonId}`} lessonId={lessonId} />;
+  else if (screen === 'review') view = <Lesson key="review" />;
   else if (screen === 'words') view = <WordBank key="words" />;
   else if (screen === 'profile') view = <Profile key="profile" />;
   else view = <Home key="home" />;
 
-  const chrome = screen !== 'lesson';
+  const chrome = screen !== 'lesson' && screen !== 'review';
 
   return (
     <Ctx.Provider value={value}>

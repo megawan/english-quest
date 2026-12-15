@@ -73,6 +73,7 @@ export const strings = {
   ranks: ['Newcomer', 'Explorer', 'Communicator', 'Articulate', 'Fluent', 'Eloquent', 'Master'],
   tracksDone: 'tracks done',
   qCount: 'questions',
+  qCountOne: 'question',
   guideLabel: 'Lesson guide',
   guideStart: 'Start lesson',
   guideClose: 'Back to lesson',
@@ -92,6 +93,14 @@ export const strings = {
   noSaved: 'Nothing saved yet. Tap the bookmark on any word.',
   words: 'words',
   fromLesson: 'From',
+  reviewTitle: 'Daily review',
+  reviewDue: 'ready to review',
+  reviewNone: 'All caught up. Missed questions come back here on their review day.',
+  reviewStart: 'Start review',
+  reviewComplete: 'Review complete',
+  reviewCompleteSub: 'Correct answers return later. Missed ones return tomorrow.',
+  quitReview: 'Leave this review?',
+  quitReviewSub: 'Your answers are saved, but you will not earn XP for this session.',
 };
 
 export function makeT() {

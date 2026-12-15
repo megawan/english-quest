@@ -425,6 +425,35 @@ export const TRACKS = [
           fill('She is a very ___ (create) person.', 'creative', ['creation', 'creatively', 'creator'], 'Before the noun "person" we need an adjective: creative. Creator is a noun and creation is the thing you make.'),
         ],
       },
+      {
+        id: 'wc-4',
+        title: 'Prepositions: on, in, at',
+        guide: {
+          summary: 'Pick the right small word for time and place.',
+          visual: 'prepositions',
+          intro:
+            'On, in and at tell us when or where something happens. Think about size: AT is a specific point, ON is a surface or a day, and IN is an enclosed space or a long period of time. For time, the order goes from big to small: in 2026, on May 5th, at 8 p.m.',
+          points: [
+            { term: 'at', text: 'Exact clock times and specific points: at 7:30, at noon, at night, at the bus stop, at 25 Main Street, at home, at school.', example: 'The class starts at 8 a.m.' },
+            { term: 'on', text: 'Days, dates and surfaces: on Monday, on May 5th, on my birthday, on the table, on Main Street, on the second floor. Also on a bus, train, plane or bike.', example: 'We have a test on Friday.' },
+            { term: 'in', text: 'Months, years, seasons and parts of the day (in July, in 2026, in summer, in the morning), and enclosed spaces, cities and countries (in a box, in Bali, in a car).', example: 'She was born in 1999.' },
+            { term: 'on, in or at: common traps', text: 'Say at night, but in the morning. Say on Monday morning (a day wins). Say in a car or taxi, but on a bus or train. Say at an address, but in a city.', example: 'I wake up at 6 a.m. and study in the evening.' },
+          ],
+        },
+        questions: [
+          fill('My class starts ___ 8:00 a.m.', 'at', ['on', 'in', 'to'], 'Use at for exact clock times: at 8:00, at noon, at midnight.'),
+          fill('We have a test ___ Friday.', 'on', ['in', 'at', 'by'], 'Use on for days and dates: on Friday, on May 5th, on my birthday.'),
+          fill('She was born ___ 1999.', 'in', ['on', 'at', 'of'], 'Use in for years, months and seasons: in 1999, in July, in winter.'),
+          fill('I usually study ___ the evening.', 'in', ['at', 'on', 'by'], 'Parts of the day take in: in the morning, in the afternoon, in the evening. The exception is at night.'),
+          fill("I can't sleep well ___ night.", 'at', ['in', 'on', 'by'], 'At night is a fixed phrase. Do not say "in the night" for the normal time of darkness.'),
+          fill('The keys are ___ the table.', 'on', ['in', 'at', 'to'], 'Use on for a surface: on the table, on the wall, on the floor.'),
+          fill('They live ___ Indonesia.', 'in', ['on', 'at', 'to'], 'Use in for countries and cities: in Indonesia, in Jakarta.'),
+          fill('She lives ___ 12 Sudirman Street.', 'at', ['in', 'on', 'to'], 'Use at for a full address with a number. Without the number you say on Sudirman Street.'),
+          fill('I left my phone ___ the taxi.', 'in', ['on', 'at', 'to'], 'Use in for cars and taxis (you sit inside a small space). Use on for bigger transport such as a bus, train or plane.'),
+          fill("I'll see you ___ Sunday morning.", 'on', ['in', 'at', 'by'], 'Once you name a day, use on for the whole phrase: on Sunday morning, on Friday night. Without a day you say in the morning.'),
+          ord('We arrived at the airport at midnight', 'Say where and when you arrived.', 'Arrive at is used for a specific place such as an airport or station. At midnight is an exact time.'),
+        ],
+      },
     ],
   },
 ];
