@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BADGES } from './data/badges.js';
+import { applyAnswer } from './review.js';
 import { todayStr, yesterdayStr } from './util.js';
 
 const KEY = 'english-quest-b2-v1';
@@ -15,6 +16,7 @@ const initial = () => ({
   lessons: {},
   badges: {},
   saved: {},
+  reviews: {},
   perfectCount: 0,
   goalsReached: 0,
 });
@@ -70,12 +72,15 @@ export function useGame() {
   }, []);
 
   const reset = useCallback(() => {
-    const fresh = initial();
-    setState({ ...fresh, profile: { ...state.profile }, saved: state.saved });
-  }, [state.profile]);
+    setState((s) => ({ ...initial(), profile: s.profile, saved: s.saved }));
+  }, []);
 
-  // Applies the result of a finished lesson and reports what was unlocked.
-  const completeLesson = useCallback(
+  const recordAnswer = useCallback((answer) => {
+    setState((s) => ({ ...s, reviews: applyAnswer(s.reviews, answer) }));
+  }, []);
+
+  // Applies the result of a finished lesson, or a review (no lessonId), and reports what was unlocked.
+  const completeSession = useCallback(
     ({ lessonId, xpGain, stars, perfect }) => {
       const today = todayStr();
       const prevLevel = playerLevel(state.xp).level;
@@ -87,7 +92,6 @@ export function useGame() {
       const xp = state.xp + xpGain;
       const dailyNow = prevDaily + xpGain;
       const goalReached = prevDaily < DAILY_GOAL && dailyNow >= DAILY_GOAL;
-      const prev = state.lessons[lessonId] || { stars: 0, plays: 0 };
 
       const next = {
         ...state,
@@ -95,13 +99,14 @@ export function useGame() {
         streak,
         lastDay: today,
         daily: { date: today, xp: dailyNow },
-        lessons: {
-          ...state.lessons,
-          [lessonId]: { stars: Math.max(prev.stars, stars), plays: prev.plays + 1 },
-        },
         perfectCount: state.perfectCount + (perfect ? 1 : 0),
         goalsReached: state.goalsReached + (goalReached ? 1 : 0),
       };
+
+      if (lessonId) {
+        const prev = state.lessons[lessonId] || { stars: 0, plays: 0 };
+        next.lessons = { ...state.lessons, [lessonId]: { stars: Math.max(prev.stars, stars), plays: prev.plays + 1 } };
+      }
 
       const newBadges = BADGES.filter((b) => !state.badges[b.id] && b.test(next, { perfect, goalReached }));
       if (newBadges.length) {
@@ -122,7 +127,7 @@ export function useGame() {
     [state],
   );
 
-  return { state, updateProfile, completeLesson, toggleSaved, reset };
+  return { state, updateProfile, completeSession, recordAnswer, toggleSaved, reset };
 }
 
 // Player level (1, 2, 3 ...) maps to a rank title index.

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../App.jsx';
 import { TRACKS } from '../data/b2.js';
 import { DAILY_GOAL, dailyXp, effectiveStreak, playerLevel, rankIndex, XP_PER_LEVEL } from '../store.js';
+import { dueQuestions, scheduledQuestions } from '../review.js';
 import Icon from './Icon.jsx';
 import Stars from './Stars.jsx';
 
@@ -30,12 +31,14 @@ function Ring({ value, max, size = 84, stroke = 8, children }) {
 }
 
 export default function Home() {
-  const { state, t, tr, openLesson } = useApp();
+  const { state, t, tr, go, openLesson } = useApp();
   const { profile } = state;
   const { level: plvl, into } = playerLevel(state.xp);
   const ranks = t('ranks');
   const today = dailyXp(state);
   const streak = effectiveStreak(state);
+  const dueCount = dueQuestions(state.reviews).length;
+  const hasReviews = scheduledQuestions(state.reviews).length > 0;
   const doneOf = (track) => track.lessons.filter((l) => state.lessons[l.id]?.stars > 0).length;
   const totalDone = TRACKS.reduce((n, tr2) => n + doneOf(tr2), 0);
   const totalAll = TRACKS.reduce((n, tr2) => n + tr2.lessons.length, 0);
@@ -52,6 +55,19 @@ export default function Home() {
 
       <div className="home-grid">
         <aside className="rail">
+          {hasReviews && (
+            <section className="panel review-card">
+              <div className="goal">
+                <span className="track-ico"><Icon name="rotate" size={22} /></span>
+                <div className="goal-text">
+                  <strong>{t('reviewTitle')}</strong>
+                  <p className="muted small">{dueCount ? `${dueCount} ${t(dueCount === 1 ? 'qCountOne' : 'qCount')} ${t('reviewDue')}` : t('reviewNone')}</p>
+                </div>
+              </div>
+              {dueCount > 0 && <button className="btn primary" onClick={() => go('review')}>{t('reviewStart')}</button>}
+            </section>
+          )}
+
           <section className="panel goal">
             <Ring value={Math.min(today, DAILY_GOAL)} max={DAILY_GOAL}>
               <b>{Math.min(today, DAILY_GOAL)}</b>

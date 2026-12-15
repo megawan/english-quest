@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { useApp } from '../App.jsx';
 import { getLesson } from '../data/b2.js';
-import { buildQuestions } from '../data/build.js';
+import { buildQuestions, lessonQuestions } from '../data/build.js';
+import { dueQuestions, REVIEW_SIZE } from '../review.js';
 import { speak, hasSpeech } from '../speech.js';
 import { playSound } from '../sound.js';
 import { shuffle } from '../util.js';
@@ -56,7 +57,7 @@ function ChoiceQuestion({ q, selected, onSelect, locked, result, tr, t }) {
         {q.stem.text && (
           <div className={`stem-text ${q.stem.passage ? 'small-stem' : ''}`}>
             {tr(q.stem.text)}
-            {!q.stem.passage && <Speaker text={q.stem.speak} />}
+            {!q.stem.passage && <Speaker text={locked ? q.speakOnPick : q.stem.speak} />}
           </div>
         )}
       </div>
@@ -94,7 +95,7 @@ function OrderQuestion({ q, picked, setPicked, locked, tr }) {
       <div className="stem">
         <div className="stem-text">
           {tr(q.hint)}
-          <Speaker text={q.speak} />
+          {locked && <Speaker text={q.speak} />}
         </div>
       </div>
       <div className="answer-line">
@@ -134,11 +135,14 @@ function Hearts({ n }) {
   );
 }
 
+// Plays one lesson, or today's due reviews when there is no lessonId.
+// Reviews have no guide, hearts or stars.
 export default function Lesson({ lessonId }) {
-  const { state, t, tr, go, completeLesson } = useApp();
+  const { state, t, tr, go, completeSession, recordAnswer } = useApp();
+  const inReview = !lessonId;
   const lesson = getLesson(lessonId);
   const [run, setRun] = useState(0);
-  const [queue, setQueue] = useState(() => buildQuestions(lesson));
+  const [queue, setQueue] = useState(() => buildQuestions(inReview ? dueQuestions(state.reviews).slice(0, REVIEW_SIZE) : lessonQuestions(lesson)));
   const total = useRef(queue.length);
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -147,7 +151,7 @@ export default function Lesson({ lessonId }) {
   const [hearts, setHearts] = useState(MAX_HEARTS);
   const [mistakes, setMistakes] = useState(0);
   const [correctFirst, setCorrectFirst] = useState(0);
-  const [phase, setPhase] = useState('guide'); // guide | play | done | failed
+  const [phase, setPhase] = useState(inReview ? 'play' : 'guide'); // guide | play | done | failed
   const [showGuide, setShowGuide] = useState(false);
   const [summary, setSummary] = useState(null);
   const [confirmQuit, setConfirmQuit] = useState(false);
@@ -158,7 +162,7 @@ export default function Lesson({ lessonId }) {
   const canCheck = q && (q.kind === 'choice' ? selected !== null : picked.length > 0);
 
   const restart = () => {
-    const fresh = buildQuestions(lesson);
+    const fresh = buildQuestions(lessonQuestions(lesson));
     total.current = fresh.length;
     setQueue(fresh);
     setIdx(0);
@@ -182,6 +186,7 @@ export default function Lesson({ lessonId }) {
       ok = picked.map((id) => q.words[id]).join(' ') === q.answer.join(' ');
     }
     setResult(ok ? 'right' : 'wrong');
+    if (!q.retry) recordAnswer({ key: q.key, ok, inReview });
     if (ok) {
       const lines = t('correct');
       setPraise(lines[Math.floor(Math.random() * lines.length)]);
@@ -190,16 +195,16 @@ export default function Lesson({ lessonId }) {
       if (q.kind === 'order' && state.profile.voice) speak(q.speak);
     } else {
       setMistakes((m) => m + 1);
-      setHearts((h) => h - 1);
+      if (!inReview) setHearts((h) => h - 1);
       if (sound) playSound('wrong');
     }
   };
 
   const finish = () => {
-    const perfect = mistakes === 0;
+    const perfect = !inReview && mistakes === 0;
     const stars = perfect ? 3 : mistakes <= 2 ? 2 : 1;
-    const xpGain = correctFirst * 10 + 20 + (perfect ? 10 : 0);
-    const info = completeLesson({ lessonId, xpGain, stars, perfect });
+    const xpGain = correctFirst * 10 + (inReview ? 0 : 20) + (perfect ? 10 : 0);
+    const info = completeSession({ lessonId, xpGain, stars, perfect });
     const ranks = t('ranks');
     setSummary({ xpGain, stars, perfect, accuracy: Math.round((correctFirst / total.current) * 100), ...info, rank: ranks[Math.min(info.level - 1, ranks.length - 1)] });
     setPhase('done');
@@ -280,15 +285,15 @@ export default function Lesson({ lessonId }) {
         <motion.div className="result-icon good" initial={{ scale: 0 }} animate={{ scale: [0, 1.15, 1] }} transition={{ duration: 0.55 }}>
           <Icon name="trophy" size={48} />
         </motion.div>
-        <h2>{t('lessonComplete')}</h2>
-        <p className="muted">{tr(lesson.title)}</p>
-        <div className="big-stars">
+        <h2>{t(inReview ? 'reviewComplete' : 'lessonComplete')}</h2>
+        <p className="muted">{inReview ? t('reviewCompleteSub') : tr(lesson.title)}</p>
+        {!inReview && <div className="big-stars">
           {[1, 2, 3].map((i) => (
             <motion.span key={i} initial={{ scale: 0, rotate: -60 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.3 + i * 0.22, type: 'spring', stiffness: 260, damping: 12 }}>
               <Icon name="star" size={54} fill strokeWidth={1.4} className={i <= summary.stars ? 'on' : ''} />
             </motion.span>
           ))}
-        </div>
+        </div>}
         <div className="result-stats">
           <div className="stat-card"><small>{t('earned')}</small><b className="xp">+{summary.xpGain} {t('xp')}</b></div>
           <div className="stat-card"><small>{t('accuracy')}</small><b>{summary.accuracy}%</b></div>
@@ -311,7 +316,7 @@ export default function Lesson({ lessonId }) {
           ))}
         </div>
         <button className="btn primary big" onClick={() => go('home')}>{t('continue')}</button>
-        <button className="btn ghost" onClick={restart}>{t('practice')}</button>
+        {!inReview && <button className="btn ghost" onClick={restart}>{t('practice')}</button>}
       </div>
     );
   }
@@ -328,7 +333,7 @@ export default function Lesson({ lessonId }) {
         <button className="x-btn" aria-label="Close" onClick={() => setConfirmQuit(true)}><Icon name="x" size={22} /></button>
         <div className="bar thick"><motion.div className="bar-fill" animate={{ width: `${progress}%` }} transition={{ duration: 0.4 }} /></div>
         <button className="x-btn guide-btn" aria-label={t('guideLabel')} title={t('guideLabel')} onClick={() => setShowGuide(true)}><Icon name="book" size={20} /></button>
-        <Hearts n={hearts} />
+        {!inReview && <Hearts n={hearts} />}
       </div>
 
       <div className="q-slot">
@@ -380,15 +385,15 @@ export default function Lesson({ lessonId }) {
         {showGuide && (
           <motion.div className="modal-back guide-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="modal wide" initial={{ scale: 0.96, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, opacity: 0 }}>
-              <Guide lesson={lesson} primaryLabel={t('guideClose')} onStart={() => setShowGuide(false)} />
+              <Guide lesson={getLesson(q.lessonId)} primaryLabel={t('guideClose')} onStart={() => setShowGuide(false)} />
             </motion.div>
           </motion.div>
         )}
         {confirmQuit && (
           <motion.div className="modal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="modal" initial={{ scale: 0.92, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92, opacity: 0 }}>
-              <h3>{t('quit')}</h3>
-              <p className="muted">{t('quitSub')}</p>
+              <h3>{t(inReview ? 'quitReview' : 'quit')}</h3>
+              <p className="muted">{t(inReview ? 'quitReviewSub' : 'quitSub')}</p>
               <button className="btn primary" onClick={() => setConfirmQuit(false)}>{t('keepGoing')}</button>
               <button className="btn ghost" onClick={() => go('home')}>{t('quitNow')}</button>
             </motion.div>
