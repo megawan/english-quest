@@ -6,6 +6,7 @@ import { wordKey } from '../data/words.js';
 import Icon from './Icon.jsx';
 import PrepositionVisual from './PrepositionVisual.jsx';
 import MovementVisual from './MovementVisual.jsx';
+import AdjectiveVisual from './AdjectiveVisual.jsx';
 
 // Plain-English explanation shown before a lesson (and reopenable from inside it).
 export default function Guide({ lesson, onStart, onClose, primaryLabel }) {
@@ -20,6 +21,7 @@ export default function Guide({ lesson, onStart, onClose, primaryLabel }) {
       <p className="guide-intro">{guide.intro}</p>
       {guide.visual === 'prepositions' && <PrepositionVisual />}
       {guide.visual === 'movement' && <MovementVisual />}
+      {guide.visual === 'adjectives' && <AdjectiveVisual />}
 
       <h2 className="guide-sub">{t('keyPoints')}</h2>
       <ul className="guide-points">

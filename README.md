@@ -6,13 +6,13 @@ English at two levels, **B1 (lower-intermediate)** and **B2 (upper-intermediate)
 
 ## What you practise
 
-Five skill tracks, 27 lessons, 220 questions. Each track holds both levels: B1 lessons come first, then B2, and every lesson card shows its level.
+Five skill tracks, 28 lessons, 228 questions. Each track holds both levels: B1 lessons come first, then B2, and every lesson card shows its level.
 
 | Track | B1 | B2 |
 | --- | --- | --- |
 | Phrasal Verbs | Daily life, travel and plans | Everyday, work and study, people and feelings |
 | Idioms & Collocations | Easy idioms, everyday collocations | Idiom meanings, completing idioms, collocations |
-| Grammar | Present perfect, conditionals and the future | Conditionals, passive and causative, reported speech, wishes and emphasis |
+| Grammar | Present perfect, conditionals and the future, adjective order | Conditionals, passive and causative, reported speech, wishes and emphasis |
 | Reading & Cloze | Short texts, gap-fills | Reading for meaning, cloze and inference |
 | Word Choice & Register | Words that look alike, politeness, prepositions of movement | Confused words, formal vs informal, word formation, on/in/at |
 
