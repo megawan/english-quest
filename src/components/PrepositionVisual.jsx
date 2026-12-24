@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const loop = (reduce, times) => (reduce ? { duration: 0 } : { duration: 3, repeat: Infinity, repeatDelay: 0.8, ease: 'easeInOut', times });
 
-function Scene({ word, rule, color, children }) {
+export function Scene({ word, rule, color, children }) {
   return (
     <figure className="prep-scene" style={{ '--c': color }}>
       <svg viewBox="0 0 160 120" role="img" aria-label={`${word}: ${rule}`}>{children}</svg>
