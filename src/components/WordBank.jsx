@@ -4,12 +4,14 @@ import { TRACKS } from '../data/levels.js';
 import { WORDS } from '../data/words.js';
 import { speak, hasSpeech } from '../speech.js';
 import Icon from './Icon.jsx';
+import Flashcards, { ROUND_SIZE } from './Flashcards.jsx';
 
 export default function WordBank() {
   const { t, state, toggleSaved, openLesson } = useApp();
   const [q, setQ] = useState('');
   const [type, setType] = useState('all');
   const [savedOnly, setSavedOnly] = useState(false);
+  const [studying, setStudying] = useState(false);
   const canSpeak = state.profile.voice && hasSpeech();
   const trackName = (id) => TRACKS.find((tr) => tr.id === id)?.title;
 
@@ -24,6 +26,8 @@ export default function WordBank() {
   }, [q, type, savedOnly, state.saved]);
 
   const savedCount = WORDS.filter((w) => state.saved[w.key]).length;
+
+  if (studying) return <Flashcards words={list} onExit={() => setStudying(false)} />;
 
   return (
     <div className="wordbank">
@@ -49,7 +53,12 @@ export default function WordBank() {
         ))}
       </div>
 
-      <p className="muted tiny">{list.length} {t('words')}</p>
+      <div className="row-between fc-start">
+        <p className="muted tiny">{list.length} {t('words')}</p>
+        <button type="button" className="chip on" disabled={list.length === 0} onClick={() => setStudying(true)}>
+          <Icon name="play" size={14} fill /> {t('cardsStart')} ({Math.min(list.length, ROUND_SIZE)})
+        </button>
+      </div>
 
       {list.length === 0 ? (
         <p className="muted center">{savedOnly && !q ? t('noSaved') : t('noWords')}</p>
