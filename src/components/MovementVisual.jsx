@@ -98,6 +98,7 @@ const SCENES = [
   },
   { word: 'UP', rule: 'to a higher place', path: 'M12 98 Q22 62 38 78 Q50 44 65 60 Q77 26 91 42 Q104 8 119 24', draw: (ball) => <><Stairs />{ball}</> },
   { word: 'DOWN', rule: 'to a lower place', path: 'M119 24 Q104 8 91 42 Q77 26 65 60 Q50 44 38 78 Q22 62 12 98', draw: (ball) => <><Stairs />{ball}</> },
+  { word: 'AWAY FROM', rule: 'get farther', path: 'M78 78 L144 22', draw: (ball) => <><Box x={14} y={62} />{ball}</> },
 ];
 
 function MovementScene({ word, rule, path, radius = [8, 8], draw, reduce }) {

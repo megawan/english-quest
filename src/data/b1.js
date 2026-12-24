@@ -325,6 +325,7 @@ export const TRACKS = [
             { term: 'across and along', text: 'Across means from one side to the other. Along means following the same line as a road or river.', example: 'Walk along the river, then go across the bridge.' },
             { term: 'past and around', text: 'Past means going by something without stopping. Around means moving in a circle, or following the outside of something.', example: 'We walked past the bank and around the lake.' },
             { term: 'up and down', text: 'Up means to a higher place. Down means to a lower place.', example: 'He ran up the stairs and came down again.' },
+            { term: 'away from', text: 'Moving so that the distance from something gets bigger. From only shows the starting place, but away from shows that you are getting farther.', example: 'The children ran away from the angry dog.' },
           ],
         },
         questions: [
@@ -338,6 +339,7 @@ export const TRACKS = [
           fill('The Earth moves ___ the Sun once a year.', 'around', ['across', 'through', 'onto'], 'Around means moving in a circle with something in the middle.'),
           fill('I walk ___ the bakery every morning, but I never stop there.', 'past', ['into', 'onto', 'out of'], 'Past means you go by a place and continue. You do not stop or go inside.'),
           fill('The lift was broken, so we walked ___ the stairs from the first floor to the fifth.', 'up', ['down', 'off', 'into'], 'The fifth floor is higher than the first, so use up. Down is the opposite.'),
+          fill('The fire is very hot. Please move ___ it.', 'away from', ['into', 'onto', 'through'], 'You want more distance between you and the fire, so use away from.'),
           mean('We walked along the river.', 'We followed the river and stayed beside it.', ['We went from one side of the river to the other.', 'We went into the water.', 'We walked away from the river.'], 'Along means following the same line as something long. To go to the other side is across.'),
           ord('We flew from Jakarta to Tokyo', 'Say where your flight started and where it ended.', 'From shows the starting place and to shows the place you reach.'),
         ],
