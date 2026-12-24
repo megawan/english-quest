@@ -140,7 +140,7 @@ export const TRACKS = [
     id: 'b1-gr',
     icon: 'pen',
     title: 'Grammar',
-    desc: 'Present perfect, conditionals and talking about the future.',
+    desc: 'Present perfect, conditionals, the future and adjective order.',
     lessons: [
       {
         id: 'b1-gr-1',
@@ -190,6 +190,32 @@ export const TRACKS = [
           fill('If you ___ hard, you will pass the exam.', 'study', ['will study', 'studied', 'would study'], 'After if we use the present simple, not will. The will goes in the result part of the sentence.'),
           fill("I'm not sure where Anna is. She ___ be at work.", 'may', ['does', 'is', 'did'], 'May + base verb shows that something is possible. We do not add "to" after may.'),
           ord('If I see him I will tell him', 'Say what you will do if you see him.', 'The pattern is if + present simple, will + base verb. A comma is common after the if-part when it comes first.'),
+        ],
+      },
+      {
+        id: 'b1-gr-3',
+        title: 'Adjective order',
+        guide: {
+          summary: 'Why we say "a big old red car", not "a red big old car".',
+          visual: 'adjectives',
+          intro:
+            'When two or more adjectives come before a noun, English puts them in a fixed order: opinion, size, age, shape, colour, origin, material, purpose, then the noun. You rarely need all eight. Just keep the ones you use in this order.',
+          points: [
+            { term: 'opinion first', text: 'Words for what you think, such as beautiful, lovely or boring, come before facts.', example: 'a lovely little house' },
+            { term: 'size, age, shape, colour', text: 'These describe what you can see or know about the thing, always in this order.', example: 'a big old round black clock' },
+            { term: 'origin and material', text: 'Where it comes from comes before what it is made of.', example: 'an Indonesian wooden chair' },
+            { term: 'purpose', text: 'The word that says what a thing is used for stays right next to the noun.', example: 'a new plastic lunch box' },
+          ],
+        },
+        questions: [
+          fill('I bought a ___ car.', 'big old red', ['red big old', 'old red big', 'big red old'], 'Size (big), then age (old), then colour (red).'),
+          fill('She lives in a ___ house.', 'beautiful small', ['small beautiful', 'beautifully small', 'small and beautifully'], 'Opinion (beautiful) comes before size (small).'),
+          fill('He is wearing a ___ jacket.', 'black leather', ['leather black', 'black of leather', 'leather of black'], 'Colour (black) comes before material (leather).'),
+          fill('We sat at a ___ table.', 'round wooden', ['wooden round', 'wood round', 'round of wood'], 'Shape (round) comes before material (wooden).'),
+          fill('My aunt gave me an ___ clock.', 'old French', ['French old', 'old France', 'France old'], 'Age (old) comes before origin (French). Origin uses the adjective French, not the country name France.'),
+          fill('I need some new ___ shoes.', 'white running', ['running white', 'white run', 'run white'], 'Running says what the shoes are for, so it stays next to the noun.'),
+          ord('a lovely little old Italian village', 'Describe a village: you like it, it is not big or new, and it is in Italy.', 'Opinion, size, age, origin, noun.'),
+          ord('a small square blue plastic box', 'Describe a box using its size, shape, colour and material.', 'Size, shape, colour, material, noun.'),
         ],
       },
     ],
