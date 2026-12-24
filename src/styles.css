@@ -400,4 +400,4 @@ h3 { font-size: 1rem; font-weight: 700; }
 .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .wb-meta { margin: 8px 0 0 !important; }
 .wordbank { padding-bottom: 24px; }
-.level-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.level-tag { margin-left: 4px; padding: 1px 6px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-size: 0.65rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }

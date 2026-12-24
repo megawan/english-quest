@@ -186,8 +186,8 @@ export const TRACKS = [
   {
     id: 'gr',
     icon: 'pen',
-    title: 'Advanced Grammar',
-    desc: 'Conditionals, passives, reported speech and emphatic structures.',
+    title: 'Grammar',
+    desc: 'Present perfect, conditionals, passives, reported speech and emphasis.',
     lessons: [
       {
         id: 'gr-1',
@@ -349,7 +349,7 @@ export const TRACKS = [
     id: 'wc',
     icon: 'scale',
     title: 'Word Choice & Register',
-    desc: 'Confusing word pairs, formal and informal English, word formation.',
+    desc: 'Confusing word pairs, polite and formal English, prepositions and word formation.',
     lessons: [
       {
         id: 'wc-1',
