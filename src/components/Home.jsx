@@ -129,26 +129,22 @@ export default function Home() {
 
                 <ol className="lesson-list">
                   {track.lessons.map((lesson, i) => {
-                    const unlocked = i === 0 || state.lessons[track.lessons[i - 1].id]?.stars > 0;
                     const rec = state.lessons[lesson.id];
-                    const status = rec?.stars ? 'done' : i === nextIdx ? 'current' : unlocked ? 'open' : 'locked';
+                    const status = rec?.stars ? 'done' : i === nextIdx ? 'current' : 'open';
                     return (
                       <li key={lesson.id}>
                         <motion.button
                           className={`lesson-card ${status}`}
-                          disabled={!unlocked}
-                          whileHover={unlocked ? { y: -2 } : {}}
-                          whileTap={unlocked ? { scale: 0.985 } : {}}
+                          whileHover={{ y: -2 }}
+                          whileTap={{ scale: 0.985 }}
                           onClick={() => openLesson(lesson.id)}
                         >
                           <span className="lesson-num">
-                            {status === 'done' ? <Icon name="check" size={18} strokeWidth={3} /> : status === 'locked' ? <Icon name="lock" size={16} /> : i + 1}
+                            {status === 'done' ? <Icon name="check" size={18} strokeWidth={3} /> : i + 1}
                           </span>
                           <span className="lesson-body">
                             <strong>{tr(lesson.title)}</strong>
-                            <span className="muted tiny">
-                              {unlocked ? lesson.guide.summary : t('locked')}
-                            </span>
+                            <span className="muted tiny">{lesson.guide.summary}</span>
                           </span>
                           {rec?.stars ? <Stars n={rec.stars} size={15} /> : status === 'current' ? <span className="go"><Icon name="arrow" size={18} /></span> : null}
                         </motion.button>
