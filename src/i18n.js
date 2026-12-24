@@ -30,7 +30,6 @@ export const strings = {
   settings: 'Settings',
   home: 'Learn',
   profile: 'Progress',
-  locked: 'Finish the previous lesson to unlock',
   startLesson: 'Start',
   resume: 'Up next',
   practice: 'Practice again',

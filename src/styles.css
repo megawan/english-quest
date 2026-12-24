@@ -301,8 +301,7 @@ h3 { font-size: 1rem; font-weight: 700; }
 .track-count { font-weight: 700; font-size: 0.85rem; color: var(--muted); background: var(--surface-2); padding: 4px 10px; border-radius: 99px; }
 .lesson-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
 .lesson-card { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
-.lesson-card:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow-sm); }
-.lesson-card:disabled { background: var(--surface-2); color: var(--muted); }
+.lesson-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow-sm); }
 .lesson-num { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; font-weight: 800; background: var(--surface-2); color: var(--ink-2); }
 .lesson-card.current { border-color: var(--accent); background: var(--accent-soft); }
 .lesson-card.current .lesson-num { background: var(--accent); color: #fff; }
